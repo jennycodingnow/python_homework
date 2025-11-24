@@ -159,11 +159,42 @@ def create_minutes_set():
     set1 = set(minutes1["rows"])
     set2 = set(minutes2["rows"])
     single_set = set1.union(set2)
-    print("This",single_set)
     return single_set
     
 minutes_set = create_minutes_set()
 
-# Task 14
 
+# Task 14
 def create_minutes_list():
+    minutes_list = []
+    minutes_list = list(minutes_set)
+    mapped_list = map(lambda x: (x[0], datetime.strptime(x[1], "%B %d, %Y")), minutes_list)
+    return list(mapped_list)
+    
+minutes_list = create_minutes_list()
+print(minutes_list)
+
+#Task 15
+
+def write_sorted_list():
+    sorted_list = sorted(minutes_list, key=lambda x: x[1])
+    mapped_sorted = map(lambda x: (x[0], datetime.strftime(x[1], "%B %d, %Y")), sorted_list)
+    converted_list = list(mapped_sorted)
+    try:
+        with open('./minutes.csv','w', newline='') as file:
+            writers = csv.writer(file)
+            writers.writerow(minutes1["fields"]) 
+            writers.writerows(converted_list)    
+    except Exception as e:
+        import traceback;
+        trace_back = traceback.extract_tb(e.__traceback__)
+        stack_trace = list()
+        for trace in trace_back:
+            stack_trace.append(f'File : {trace[0]} , Line : {trace[1]}, Func.Name : {trace[2]}, Message : {trace[3]}')
+        print(f"Exception type: {type(e).__name__}")
+        message = str(e)
+        if message:
+            print(f"Exception message: {message}")
+        print(f"Stack trace: {stack_trace}")
+    
+    return converted_list
