@@ -1,0 +1,12 @@
+function: called_function
+positional parameters: None
+keyword parameters: None
+return: None
+function: all_positional
+positional parameters: (5, 3, 2)
+keyword parameters: None
+return: True
+function: all_keyword
+positional parameters: None
+keyword parameters: {'name': 'Berry', 'age': 25}
+return: <function logger_decorator at 0x1048698a0>
