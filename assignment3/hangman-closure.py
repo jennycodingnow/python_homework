@@ -1,11 +1,29 @@
 #Task 4
-
 def make_hangman(secret_word):
-    num_length = len(secret_word)
-    guesses = [None]*num_length
+    guesses = []
     def hangman_closure(l):
-        result = [guesses[i] == l if secret_word[i] == l else guesses[i] for i in range(num_length)]
-        return result == secret_word
+        guesses.append(l)
+        result = ""
+        for i in range(len(secret_word)):
+            if secret_word[i] in guesses:
+                result += secret_word[i]
+            else:
+                result += "_"
+        print(result)
+        for char in secret_word:
+            if char not in guesses:
+                return False
+        return True
     return hangman_closure
 
-print(make_hangman("apple")('a'))  # False
+secret = input("Enter a secret word: ").lower()
+playgame = make_hangman(secret)
+
+while True:
+    userinput = input("Enter quit or guess a letter: ").lower()
+    if userinput == 'quit':
+        print("Game quit. The secret word was:", secret)
+        break
+    if playgame(userinput):
+        print("Great! You've guessed the word:", secret)
+        break
