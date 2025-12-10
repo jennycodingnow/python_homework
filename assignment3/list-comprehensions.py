@@ -8,7 +8,7 @@ def read_employees():
 
     with open('../csv/employees.csv','r') as file:
         reader = csv.reader(file)
-        next (reader)  #This skip the header row
+        next (reader)
         name_lst = [row[1]+" "+row[2] for row in reader]
         # print (name_lst)
 

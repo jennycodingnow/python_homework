@@ -7,9 +7,8 @@ logger.addHandler(logging.FileHandler("./decorator.log","a"))
 
 def logger_decorator(func):
     def wrapper(*args, **kwargs):
-        # To write a log record: 
+        
         logger.log(logging.INFO, "function: " + func.__name__)
-    
 
         if args:
             logger.log(logging.INFO, "positional parameters: " + str(args) )

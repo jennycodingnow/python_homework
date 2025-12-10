@@ -16,14 +16,15 @@ def make_hangman(secret_word):
         return True
     return hangman_closure
 
-secret = input("Enter a secret word: ").lower()
-playgame = make_hangman(secret)
+if __name__ == "__main__":
+    secret = input("Enter a secret word: ").lower()
+    playgame = make_hangman(secret)
 
-while True:
-    userinput = input("Enter quit or guess a letter: ").lower()
-    if userinput == 'quit':
-        print("Game quit. The secret word was:", secret)
-        break
-    if playgame(userinput):
-        print("Great! You've guessed the word:", secret)
-        break
+    while True:
+        userinput = input("Enter quit or guess a letter: ").lower()
+        if userinput == 'quit':
+            print("Game quit. The secret word was:", secret)
+            break
+        if playgame(userinput):
+            print("Great! You've guessed the word:", secret)
+            break
