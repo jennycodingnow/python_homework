@@ -1,0 +1,7 @@
+#Task 6
+5. Describe any challenges you faced in completing this assignment and how you resolved them.
+
+One of the challenges I faced in completing this assignment was using XPath for the Top10 list. I am still not very familiar 
+with how to use it, so I initially used the wrong tag or element. I followed the lesson material for XPath, 
+but the example used a simple div, while my tags and elements were more complicated. I looked through resources 
+such as W3Schools and ChatGPT to better understand XPath, and those resources provided helpful examples of how to use it.

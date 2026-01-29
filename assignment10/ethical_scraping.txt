@@ -1,0 +1,33 @@
+Task 5: Ethical Web Scraping
+
+1. Access the robots.txt file for Wikipedia: Wikipedia Robots.txt.
+
+2. 
+-Which sections of the website are restricted for crawling?
+
+Per ChatGPT: 
+
+On en.wikipedia.org, the robots.txt file contains a number of Disallow directives that tell “well-behaved” crawlers 
+not to access certain internal or administrative pages. These include pages used for deletion discussions, 
+arbitration, spam control, and other administrative or protected functions. Examples of restricted sections include:
+
+/wiki/Wikipedia:Articles_for_deletion
+/wiki/Wikipedia:Requests_for_adminship
+/wiki/Wikipedia:Protected_titles
+/wiki/Wikipedia_talk:Requests_for_comment
+
+These are sections of Wikipedia that are intended for internal editorial processes rather than public reference content, and crawlers are asked not to crawl them
+
+-Are there specific rules for certain user agents?
+
+Yes, the robots.txt file contains specific rules for certain user agents. Different crawlers (identified by their user agent 
+names) may be given different permissions, with some allowed to access areas that others are restricted from. If no specific 
+user agent rule applies, the rules under User-agent: * apply to all crawlers. For example, Wikipedia’s robots.txt defines rules 
+for general crawlers using User-agent: * and also includes special rules for certain bots, such as search engine crawlers, 
+which may have different access permissions.
+
+3. Why websites use robots.txt and write 2-3 sentences explaining its purpose and how it promotes ethical scraping.
+Per Lesson 10 material: 
+Websites use a file called robots.txt to put rules or guidelines that specifies which sections of the website can and cannot be accessed 
+by certain webcrawlers and bots. It helps website owners to control the traffic to their site, avoid overload and promote 
+ethical webscraping. 
